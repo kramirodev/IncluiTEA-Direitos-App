@@ -1,0 +1,141 @@
+# IncluiTEA-Direitos — aplicação
+
+Assistente para famílias de crianças com TEA organizarem documentos e requererem terapias no
+SUS, Passe Livre e Benefício de Prestação Continuada (BPC).
+
+Este repositório contém **apenas a aplicação** (back-end, telas, banco, testes e implantação).
+O artigo, os diagramas e o fichamento ficam no repositório principal do projeto.
+
+## Requisitos
+
+- Python 3.12 ou superior
+- Docker e Docker Compose (opcional, para PostgreSQL)
+- Git
+
+## Instalação
+
+```bash
+git clone <url-deste-repositorio>
+cd IncluiTEA-Direitos-App
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux/macOS
+source .venv/bin/activate
+
+pip install -e ".[dev]"
+```
+
+### Configuração
+
+```bash
+cp .env.example .env        # Windows: Copy-Item .env.example .env
+```
+
+No `.env`, ajuste pelo menos:
+
+```env
+SECRET_KEY=<uma string longa e aleatória>
+```
+
+O restante pode ficar como está para desenvolvimento.
+
+## Banco de dados
+
+O padrão é SQLite, em `instance/app.db`. Não precisa instalar nada.
+
+Para usar PostgreSQL 16 com Docker:
+
+```bash
+docker compose up -d db
+```
+
+E no `.env`:
+
+```env
+DATABASE_URL=postgresql+psycopg://incluitea:incluitea_dev@localhost:5432/incluitea
+```
+
+O `docker-compose.yml` também sobe a aplicação inteira:
+
+```bash
+docker compose up --build
+```
+
+## Migrações e dados iniciais
+
+```bash
+python -m alembic -c migrations/alembic.ini upgrade head
+python -m seeds.seed
+```
+
+O seed é idempotente: pode rodar mais de uma vez sem duplicar. Ele cria os três benefícios, as
+regras vigentes, os critérios, um usuário de demonstração e um administrador. Todos os dados são
+fictícios.
+
+## Rodar
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Abra <http://localhost:8000>.
+
+## Credenciais
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Cuidador (demonstração) | `demo@incluitea.local` | `1234` |
+| Administrador | `admin@incluitea.local` | `1234` |
+
+A senha `1234` é de demonstração e não atende à política de 12 caracteres exigida no cadastro.
+Para uso real, defina `SEED_ADMIN_PASSWORD` e `SEED_DEMO_PASSWORD` antes do seed.
+
+O cuidador vê o painel, a família, os documentos e o histórico. O administrador vê apenas o
+catálogo de benefícios e critérios; não acessa dados de famílias.
+
+## Telas
+
+| Rota | O que faz |
+|---|---|
+| `/` | Redireciona para entrar ou painel |
+| `/entrar`, `/cadastro` | Login e criação de conta |
+| `/painel` | Crianças e benefícios da família |
+| `/familia` | Dados da família e das crianças |
+| `/documentos` | Envio e remoção de documentos |
+| `/requerimentos/{id}` | Checklist, análise e PDF |
+| `/historico` | Linha do tempo dos pedidos |
+| `/admin` | Catálogo de benefícios (somente admin) |
+
+## Testes
+
+```bash
+python -m pytest -q
+```
+
+A suíte cobre autenticação, sessão, CSRF, consentimento, autorização por recurso (IDOR), upload,
+seed e o fluxo do requerimento até o bloqueio do PDF sem documentos.
+
+## Estrutura
+
+```
+app/
+  core/        configuração, banco, segurança, criptografia, templates
+  models/      tabelas do DER
+  services/    regra de negócio (auth, família, documentos, elegibilidade, PDF)
+  routers/     rotas HTTP
+  templates/   Jinja2
+  static/      CSS e imagens
+migrations/    Alembic
+seeds/         carga inicial
+tests/         pytest
+```
+
+## Segurança e LGPD
+
+- Senha com Argon2id; sessão em cookie `HttpOnly` e `SameSite=Lax`; CSRF em todo POST.
+- Campos sensíveis (CID, identificadores, observações) criptografados na aplicação.
+- Toda leitura verifica o vínculo do usuário com a família.
+- O perfil administrativo não acessa dados de famílias.
+- O sistema não diagnostica TEA, não substitui laudo ou perícia e não garante deferimento.

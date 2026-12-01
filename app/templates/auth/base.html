@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}IncluiTEA-Direitos{% endblock %}</title>
+  <meta name="description" content="Assistente de rastreio e requerimento de direitos sociais para famílias atípicas.">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="auth">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo" class="auth-shell">
+    <header class="auth-topo">
+      <p class="auth-titulo" aria-hidden="true">Inclui<span>TEA</span></p>
+      <p class="auth-sub">Direitos e terapias no SUS</p>
+    </header>
+
+    <div class="cartao auth-cartao">
+      {% block conteudo %}{% endblock %}
+    </div>
+
+    <p class="auth-rodape pequeno">
+      Conteúdo orientativo. O sistema não diagnostica TEA, não substitui laudo médico
+      e não garante deferimento de benefício.
+      <a href="/termo">Termo de consentimento</a>.
+    </p>
+  </main>
+</body>
+</html>
