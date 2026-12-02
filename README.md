@@ -3,8 +3,9 @@
 Assistente para famílias de crianças com TEA organizarem documentos e requererem terapias no
 SUS, Passe Livre e Benefício de Prestação Continuada (BPC).
 
-Este repositório contém **apenas a aplicação** (back-end, telas, banco, testes e implantação).
-O artigo, os diagramas e o fichamento ficam no repositório principal do projeto.
+Este repositório contém a aplicação (back-end, telas, banco, testes e implantação) e os
+documentos da disciplina: o artigo completo e o fichamento com análise crítica e matriz de
+aderência. Os diagramas estão dentro do artigo.
 
 ## Requisitos
 
@@ -107,6 +108,20 @@ catálogo de benefícios e critérios; não acessa dados de famílias.
 | `/requerimentos/{id}` | Checklist, análise e PDF |
 | `/historico` | Linha do tempo dos pedidos |
 | `/admin` | Catálogo de benefícios (somente admin) |
+
+## Documentos da disciplina
+
+| Documento | Arquivo |
+|---|---|
+| Artigo completo (PDF) | [`docs/artigo/IAS_Artigo_Completo.pdf`](docs/artigo/IAS_Artigo_Completo.pdf) |
+| Artigo completo (DOCX) | [`docs/artigo/IAS_Artigo_Completo.docx`](docs/artigo/IAS_Artigo_Completo.docx) |
+| Fichamento, análise crítica e matriz (PDF) | [`docs/ias1/IAS1_Fichamento.pdf`](docs/ias1/IAS1_Fichamento.pdf) |
+| Fichamento, análise crítica e matriz (DOCX) | [`docs/ias1/IAS1_Fichamento.docx`](docs/ias1/IAS1_Fichamento.docx) |
+
+O artigo reúne introdução, objetivos, justificativa, metodologia, regras de negócio, requisitos
+funcionais e não funcionais, casos de uso, classes, atividades, BPMN, DER, análise crítica, matriz
+de aderência, protótipo, considerações finais e referências. O fichamento traz as seis fontes
+completas, com DOI e data de acesso.
 
 ## Testes
 
