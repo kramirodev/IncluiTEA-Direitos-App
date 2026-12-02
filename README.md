@@ -123,6 +123,28 @@ funcionais e não funcionais, casos de uso, classes, atividades, BPMN, DER, aná
 de aderência, protótipo, considerações finais e referências. O fichamento traz as seis fontes
 completas, com DOI e data de acesso.
 
+## Artefatos do projeto
+
+Cada item pedido na disciplina está em arquivo separado, na pasta
+[`docs/artefatos/`](docs/artefatos/).
+
+| Item | Arquivo |
+|---|---|
+| Regras de negócio (RN01–RN19) | [`01-regras-de-negocio.pdf`](docs/artefatos/01-regras-de-negocio.pdf) |
+| Requisitos funcionais (RF01–RF18) | [`02-requisitos-funcionais.pdf`](docs/artefatos/02-requisitos-funcionais.pdf) |
+| Requisitos não funcionais (RNF01–RNF12) | [`03-requisitos-nao-funcionais.pdf`](docs/artefatos/03-requisitos-nao-funcionais.pdf) |
+| Diagrama de casos de uso | [`04-casos-de-uso.jpg`](docs/artefatos/04-casos-de-uso.jpg) |
+| Especificações dos casos de uso | [`04-casos-de-uso.pdf`](docs/artefatos/04-casos-de-uso.pdf) |
+| Diagrama de classes | [`05-classes.png`](docs/artefatos/05-classes.png) |
+| Atividade: avaliar elegibilidade | [`06-atividade-avaliar.jpg`](docs/artefatos/06-atividade-avaliar.jpg) |
+| Atividade: emitir PDF | [`07-atividade-emitir-pdf.jpg`](docs/artefatos/07-atividade-emitir-pdf.jpg) |
+| Atividade: tratar indeferimento | [`08-atividade-indeferimento.jpg`](docs/artefatos/08-atividade-indeferimento.jpg) |
+| Ciclo de estados do requerimento | [`09-ciclo-requerimento.jpg`](docs/artefatos/09-ciclo-requerimento.jpg) |
+| BPMN AS-IS | [`10-bpmn-as-is.jpg`](docs/artefatos/10-bpmn-as-is.jpg) |
+| BPMN TO-BE | [`11-bpmn-to-be.jpg`](docs/artefatos/11-bpmn-to-be.jpg) |
+| DER | [`12-der.jpg`](docs/artefatos/12-der.jpg) |
+| Dicionário de dados | [`13-dicionario-de-dados.pdf`](docs/artefatos/13-dicionario-de-dados.pdf) |
+
 ## Testes
 
 ```bash
