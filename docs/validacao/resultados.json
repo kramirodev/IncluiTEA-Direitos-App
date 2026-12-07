@@ -1,0 +1,33 @@
+{
+  "login": {
+    "status": 303,
+    "painel": 200
+  },
+  "cenario_a": {
+    "url": "/requerimentos/238affa4-7bd6-4d55-9467-7a9248094f73",
+    "avaliacao_status": 303,
+    "avaliacao_resultado": "ELEGIVEL",
+    "requerimento_status": "CONCLUIDO",
+    "checklist": [
+      4,
+      4
+    ],
+    "pdf_status": 200,
+    "pdf_bytes": 3198,
+    "pdf_e_pdf": true,
+    "pdf_sha256": "1348c4bc11102ad6"
+  },
+  "cenario_b": {
+    "url": "/requerimentos/1b19ba29-11d0-4a7e-96b8-2d35ebb5bacd",
+    "avaliacao_status": 303,
+    "avaliacao_resultado": "NAO_ELEGIVEL",
+    "requerimento_status": "PENDENTE",
+    "checklist": [
+      4,
+      0
+    ],
+    "pdf_status": 303,
+    "pdf_location": "/requerimentos/1b19ba29-11d0-4a7e-96b8-2d35ebb5bacd?erro=pdf",
+    "aviso_na_tela": true
+  }
+}

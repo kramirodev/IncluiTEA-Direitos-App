@@ -145,6 +145,22 @@ Cada item pedido na disciplina está em arquivo separado, na pasta
 | DER | [`12-der.jpg`](docs/artefatos/12-der.jpg) |
 | Dicionário de dados | [`13-dicionario-de-dados.pdf`](docs/artefatos/13-dicionario-de-dados.pdf) |
 
+## Validação
+
+Relatório que liga os requisitos centrais às rotas, às entidades e aos testes, com dois fluxos
+executados com dados fictícios e o resultado esperado ao lado do observado.
+
+| Documento | Arquivo |
+|---|---|
+| Relatório de rastreabilidade e validação (PDF) | [`docs/validacao/Relatorio_Rastreabilidade_Validacao.pdf`](docs/validacao/Relatorio_Rastreabilidade_Validacao.pdf) |
+| Relatório (DOCX) | [`docs/validacao/Relatorio_Rastreabilidade_Validacao.docx`](docs/validacao/Relatorio_Rastreabilidade_Validacao.docx) |
+| Evidências da execução (JSON) | [`docs/validacao/resultados.json`](docs/validacao/resultados.json) |
+
+Resumo: no cenário completo, o pedido chega a 4 de 4 documentos, é considerado elegível e gera um
+PDF de 3.198 bytes; no cenário de entrada incompleta, fica em 0 de 4, não elegível, e a emissão é
+bloqueada com aviso na tela. A execução revelou e corrigiu um defeito na avaliação de documentos
+entre crianças da mesma família.
+
 ## Testes
 
 ```bash
