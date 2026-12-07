@@ -147,7 +147,11 @@ def avaliar(db: Session, *, usuario: Usuario, requerimento: Requerimento) -> Ava
     """Avalia cada critério e grava o resultado explicável (RN14)."""
     hoje = date.today()
     familia = requerimento.familia
-    documentos = listar_documentos(db, usuario=usuario, familia_id=familia.id)
+    documentos = [
+        documento
+        for documento in listar_documentos(db, usuario=usuario, familia_id=familia.id)
+        if documento.crianca_id in (None, requerimento.crianca_id)
+    ]
 
     avaliacao = AvaliacaoElegibilidade(
         requerimento_id=requerimento.id,
@@ -247,7 +251,11 @@ def _avaliar_criterio(
 def montar_checklist(db: Session, *, usuario: Usuario, requerimento: Requerimento) -> list[ItemChecklist]:
     """Materializa os documentos exigidos pela versão (RN04, RN05, RN15, RN19)."""
     hoje = date.today()
-    documentos = listar_documentos(db, usuario=usuario, familia_id=requerimento.familia_id)
+    documentos = [
+        documento
+        for documento in listar_documentos(db, usuario=usuario, familia_id=requerimento.familia_id)
+        if documento.crianca_id in (None, requerimento.crianca_id)
+    ]
     existentes = {item.descricao: item for item in requerimento.itens_checklist}
 
     itens: list[ItemChecklist] = []
